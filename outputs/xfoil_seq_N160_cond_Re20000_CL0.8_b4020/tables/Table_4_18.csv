@@ -1,0 +1,13 @@
+﻿name,xfoil_ok,best_LD,best_alpha,pass_5.0,x_sep_5.0,x_reattach_5.0,surface_5.0,open_TE_5.0,pass_7.0,x_sep_7.0,x_reattach_7.0,surface_7.0,open_TE_7.0,pass_9.0,x_sep_9.0,x_reattach_9.0,surface_9.0,open_TE_9.0,pass_11.0,x_sep_11.0,x_reattach_11.0,surface_11.0,open_TE_11.0
+coldstart_stab6off_r00_orig013,4/4,21.869079837618404,7.0,A,0.48311,,upper,True,A,0.012,0.36183,upper,False,A,0.005,0.4023,upper,False,A,0.012,,upper,True
+coldstart_stab6off_r01_orig035,3/4,21.483221476510067,7.0,A,0.51047,,upper,True,A,0.00525,0.29596,upper,False,,,,,,A,0.00525,,upper,True
+coldstart_stab6off_r02_orig039,4/4,15.904995904995905,5.0,A,0.49675,,upper,True,A,0.21529,,upper,True,A,0.00042,0.34902,upper,False,A,0.00509,,upper,True
+coldstart_stab6off_r03_orig027,4/4,15.912155260469868,5.0,A,0.49709,,upper,True,A,0.13559,,upper,True,A,0.00525,0.37606,upper,False,B,0.00525,,upper,True
+coldstart_stab6off_r04_orig037,4/4,15.908245505269683,5.0,A,0.51025,,upper,True,B,0.16136,,upper,True,A,0.00505,0.3891,upper,False,A,0.02249,,upper,True
+coldstart_stab6off_r05_orig012,4/4,15.79403466344216,5.0,A,0.48337,,upper,True,A,0.1482,,upper,True,A,0.0051,0.38919,upper,False,A,0.02254,,upper,True
+coldstart_stab6off_r06_orig026,3/4,21.427635887360836,7.0,A,0.4702,,upper,True,A,0.00526,0.29596,upper,False,,,,,,A,0.00526,,upper,True
+coldstart_stab6off_r07_orig006,4/4,15.673816268717118,5.0,A,0.47009,,upper,True,A,0.17545,,upper,True,A,0.0052,0.36259,upper,False,A,0.0052,,upper,True
+coldstart_stab6off_r08_orig008,4/4,15.572380375529983,5.0,A,0.48164,,upper,True,A,0.18519,,upper,True,A,0.00459,0.37352,upper,False,A,0.01081,,upper,True
+coldstart_stab6off_r09_orig046,4/4,15.600639616230263,5.0,A,0.48278,,upper,True,B,0.17413,,upper,True,A,0.00507,0.37511,upper,False,A,0.01217,,upper,True
+coldstart_stab6off_r10_orig014,4/4,15.52647473323938,5.0,A,0.49527,,upper,True,A,0.18528,,upper,True,A,0.00463,0.36002,upper,False,A,0.01095,,upper,True
+coldstart_stab6off_r11_orig020,4/4,15.554678247137783,5.0,A,0.46898,,upper,True,A,0.1731,,upper,True,A,0.00484,0.38806,upper,False,A,0.01158,,upper,True

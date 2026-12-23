@@ -1,0 +1,13 @@
+﻿name,xfoil_ok,best_LD,best_alpha,pass_5.0,H_5.0,zone_5.0,pass_7.0,H_7.0,zone_7.0,pass_9.0,H_9.0,zone_9.0,pass_11.0,H_11.0,zone_11.0
+coldstart_stab6off_r00_orig019,4/4,29.765625,5.0,A,5.123,Healthy,A,19.592,Caution,A,39.815,Danger,A,71.174,Danger
+coldstart_stab6off_r01_orig039,4/4,25.81008100810081,5.0,A,6.113,Healthy,A,24.735,Caution,A,41.359,Danger,A,68.845,Danger
+coldstart_stab6off_r02_orig035,4/4,26.683257918552034,5.0,A,5.484,Healthy,A,23.516,Caution,A,34.892,Danger,B,68.244,Danger
+coldstart_stab6off_r03_orig037,4/4,28.56466129796305,5.0,B,5.674,Healthy,A,22.774,Caution,B,35.487,Danger,A,68.555,Danger
+coldstart_stab6off_r04_orig001,4/4,23.699108181465682,5.0,A,9.471,Healthy,A,13.381,Healthy,A,17.871,Caution,A,68.088,Danger
+coldstart_stab6off_r05_orig006,4/4,23.15210559396606,7.0,A,13.168,Healthy,A,14.086,Healthy,A,27.347,Caution,A,35.222,Danger
+coldstart_stab6off_r06_orig046,4/4,26.547703180212014,7.0,A,10.136,Healthy,A,8.067,Healthy,A,17.247,Caution,A,28.0,Caution
+coldstart_stab6off_r07_orig008,4/4,27.28894691035683,5.0,A,7.829,Healthy,A,13.93,Healthy,A,23.982,Caution,A,66.757,Danger
+coldstart_stab6off_r08_orig014,4/4,24.29080824088748,5.0,A,7.735,Healthy,A,16.537,Caution,A,29.089,Caution,A,68.532,Danger
+coldstart_stab6off_r09_orig026,4/4,24.587593728698025,7.0,A,12.866,Healthy,A,8.155,Healthy,A,20.804,Caution,A,31.956,Danger
+coldstart_stab6off_r10_orig013,4/4,22.931432973805858,5.0,A,10.501,Healthy,A,15.993,Caution,B,31.616,Danger,A,73.49,Danger
+coldstart_stab6off_r11_orig012,4/4,19.2271662763466,7.0,A,13.445,Healthy,A,21.938,Caution,B,37.951,Danger,A,68.507,Danger

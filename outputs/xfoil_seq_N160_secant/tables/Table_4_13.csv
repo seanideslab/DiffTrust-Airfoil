@@ -1,0 +1,13 @@
+﻿name,xfoil_ok,best_LD,best_alpha,pass_5.0,x_sep_5.0,x_reattach_5.0,surface_5.0,open_TE_5.0,pass_7.0,x_sep_7.0,x_reattach_7.0,surface_7.0,open_TE_7.0,pass_9.0,x_sep_9.0,x_reattach_9.0,surface_9.0,open_TE_9.0,pass_11.0,x_sep_11.0,x_reattach_11.0,surface_11.0,open_TE_11.0
+warm_SD7037_adaptive_stab6off_r00_orig042,4/4,36.48246035559827,5.0,A,0.16166,0.56417,upper,False,A,0.01202,0.17581,upper,False,A,0.00826,0.18985,upper,False,A,0.00826,,upper,True
+warm_SD7037_adaptive_stab6off_r01_orig037,4/4,37.20689655172414,5.0,A,0.17371,0.56402,upper,False,A,0.01395,0.15994,upper,False,A,0.00517,0.24271,upper,False,A,0.00865,,upper,True
+warm_SD7037_adaptive_stab6off_r02_orig048,4/4,37.15695952615992,5.0,A,0.15495,0.56186,upper,False,A,0.02811,0.21026,upper,False,A,0.0124,0.22425,upper,False,B,0.0124,,upper,True
+warm_SD7037_adaptive_stab6off_r03_orig039,4/4,35.34796823914059,5.0,A,0.20424,0.67913,upper,False,A,0.01236,0.16177,upper,False,A,0.00573,0.16177,upper,False,A,0.00573,,upper,True
+warm_SD7037_adaptive_stab6off_r04_orig003,4/4,34.20237010027347,5.0,A,0.20111,0.61088,upper,False,A,0.05314,0.28829,upper,False,A,0.00852,0.14436,upper,False,A,0.00852,0.27366,upper,False
+warm_SD7037_adaptive_stab6off_r05_orig008,4/4,35.15487748497457,5.0,A,0.12366,0.41051,upper,False,A,0.0047,0.13688,upper,False,A,0.0047,0.35556,upper,False,A,0.0047,,upper,True
+warm_SD7037_adaptive_stab6off_r06_orig007,4/4,31.92644483362522,5.0,A,0.24263,0.76932,upper,False,A,0.01405,0.18733,upper,False,A,0.00856,0.18733,upper,False,A,0.01405,,upper,True
+warm_SD7037_adaptive_stab6off_r07_orig015,4/4,31.465553235908146,5.0,A,0.27115,0.73944,upper,False,A,0.00998,0.15928,upper,False,A,0.00403,0.14557,upper,False,A,0.00649,,upper,True
+warm_SD7037_adaptive_stab6off_r08_orig005,4/4,29.529458283906685,5.0,A,0.28405,0.75604,upper,False,A,0.00884,0.16048,upper,False,A,0.00527,0.16048,upper,False,A,0.00527,,upper,True
+warm_SD7037_adaptive_stab6off_r09_orig012,4/4,31.24581939799331,5.0,A,0.28,0.72616,upper,False,A,0.02729,0.23715,upper,False,A,0.00929,0.16651,upper,False,B,0.00929,,upper,True
+warm_SD7037_adaptive_stab6off_r10_orig044,4/4,30.358581788879935,5.0,A,0.27643,0.7216,upper,False,A,0.00854,0.13606,upper,False,A,0.00354,0.1498,upper,False,A,0.00566,,upper,True
+warm_SD7037_adaptive_stab6off_r11_orig017,4/4,31.141456582633054,7.0,A,0.22227,0.65263,upper,False,A,0.01389,0.20821,upper,False,A,0.00635,0.1254,upper,False,A,0.00635,,upper,True

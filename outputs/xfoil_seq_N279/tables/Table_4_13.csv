@@ -1,0 +1,13 @@
+﻿name,xfoil_ok,best_LD,best_alpha,pass_5.0,x_sep_5.0,x_reattach_5.0,surface_5.0,open_TE_5.0,pass_7.0,x_sep_7.0,x_reattach_7.0,surface_7.0,open_TE_7.0,pass_9.0,x_sep_9.0,x_reattach_9.0,surface_9.0,open_TE_9.0,pass_11.0,x_sep_11.0,x_reattach_11.0,surface_11.0,open_TE_11.0
+warm_SD7037_adaptive_stab6off_r00_orig020,0/4,,,,,,,,,,,,,,,,,,,,,,
+warm_SD7037_adaptive_stab6off_r01_orig023,4/4,35.14060187469166,5.0,A,0.00491,0.00491,lower,False,A,0.00568,0.14653,upper,False,A,0.00429,0.25178,upper,False,A,0.00429,,upper,True
+warm_SD7037_adaptive_stab6off_r02_orig025,2/4,29.905700814402056,5.0,B,0.24328,0.69363,upper,False,B,0.01651,0.23511,upper,False,,,,,,,,,,
+warm_SD7037_adaptive_stab6off_r03_orig010,2/4,35.37744227353463,5.0,A,0.64419,0.76545,upper,False,A,0.01091,0.17053,upper,False,,,,,,,,,,
+warm_SD7037_adaptive_stab6off_r04_orig027,4/4,32.77372262773723,5.0,A,0.19793,0.64977,upper,False,A,0.009,0.15768,upper,False,A,0.00306,0.15768,upper,False,B,0.00706,,upper,True
+warm_SD7037_adaptive_stab6off_r05_orig017,1/4,16.299507054224033,9.0,,,,,,,,,,,B,0.00599,0.1623,upper,False,,,,,
+warm_SD7037_adaptive_stab6off_r06_orig007,4/4,30.9337223843268,5.0,A,0.29557,0.76353,upper,False,A,0.01177,0.18344,upper,False,A,0.00547,0.15184,upper,False,A,0.00714,,upper,True
+warm_SD7037_adaptive_stab6off_r07_orig011,4/4,30.673400673400675,7.0,A,0.19319,0.58624,upper,False,A,0.08459,0.34251,upper,False,A,0.0077,0.14494,upper,False,A,0.0077,,upper,True
+warm_SD7037_adaptive_stab6off_r08_orig019,2/4,30.912280701754383,5.0,B,0.20194,0.61784,upper,False,,,,,,B,0.00558,0.13859,upper,False,,,,,
+warm_SD7037_adaptive_stab6off_r09_orig004,2/4,30.566818369880018,5.0,A,0.17582,0.56694,upper,False,A,0.05573,0.34176,upper,False,,,,,,,,,,
+warm_SD7037_adaptive_stab6off_r10_orig038,3/4,22.4688899950224,7.0,,,,,,A,0.0129,0.18355,upper,False,A,0.00976,0.30296,upper,False,A,0.00976,,upper,True
+warm_SD7037_adaptive_stab6off_r11_orig018,4/4,32.86194029850746,7.0,A,0.23105,0.67115,upper,False,A,0.01302,0.26334,upper,False,A,0.005,0.12837,upper,False,A,0.005,,upper,True

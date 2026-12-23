@@ -1,0 +1,145 @@
+# ============================================================
+# 低雷諾數翼型 Physics-Guided Diffusion — 主設定檔
+# 所有超參集中於此，程式不得硬編數字。改參數只改這裡。
+# 數值來源：0729 最終稿 Ch2–Ch3（已反推）。
+# ============================================================
+
+seed: 42                      # 全域亂數種子，固定以確保可重現
+
+# ---------- 資料集 ----------
+dataset:
+  uiuc_dir: "data/uiuc_raw"           # UIUC 原始座標檔資料夾
+  out_dir:  "data/processed"          # pipeline 產出資料夾
+  N: 100                              # 每面取樣點數
+  # S1 幾何篩選
+  le_gap_max: 0.02                    # 前緣 gap 上限 (×c)
+  # S2 物理預篩
+  s2_ld_min: 20.0
+  s2_re_range: [10000.0, 100000.0]
+  s2_alpha_range_deg: [-10.0, 30.0]
+  # S3 CST 擬合
+  cst_nc: 8                           # 每面 Bernstein 係數數
+  cst_recon_err_max: 0.01             # 重建誤差上限 (×c)
+  # S4 擴增
+  aug_variants: 25                    # 每翼型變體數
+  aug_sigma: 0.015                    # CST 係數高斯擾動 σ
+  keep_base: true                     # 保留原 base 幾何
+  # S5 標註
+  label_alpha_deg: 5.0
+  label_re_range: [10000.0, 100000.0]      # log-uniform 抽樣
+  # S6 品質過濾
+  s6_ld_min: 5.0                      # L/D 下限
+  # 標準化常數：建完資料集後由程式計算並回填，勿手填
+  mu_d: 0.01240925647442254      # S6 final_samples=9831
+  sigma_d: 0.03573974247452954
+
+# ---------- 條件向量 v = [log10(Re), C_L*, alpha] ----------
+condition:
+  dim: 3
+
+# ---------- DDPM ----------
+diffusion:
+  T: 1000
+  beta_schedule: "cosine"
+  predict: "x0"                       # x0-prediction
+  min_snr_gamma: 5.0                  # Min-SNR-γ 截斷
+
+# ---------- U-Net ----------
+unet:
+  base_channels: 60
+  channel_mult: [1, 2, 4, 8]          # -> [64,128,256,512]
+  res_blocks_per_level: 2
+  attention_bottleneck: true
+  film: true
+  target_params_million: 18.6         # 對照用，實際以 build 後印出為準
+
+# ---------- CFG ----------
+cfg:
+  p_drop: 0.10                        # 訓練時置換 v 為 null 的機率
+  omega: 1.0                          # 推論 guidance scale
+
+# ---------- 兩階段訓練 ----------
+train:
+  optimizer: "AdamW"
+  ema_decay: 0.9999
+  phase1:
+    epochs: [1, 1500]
+    lr: 1.5e-4
+    lr_schedule: "cosine"
+    batch_size: 256
+    geo_ramp_epochs: 10               # ψ_g(e)=min(1,e/10)
+    w_g: 0.35                         # 表面交叉
+    w_t: 0.50                         # 尾緣楔角 [8,20]°
+    w_l: 0.70                         # 前緣半徑 >=0.002c
+    w_c: 0.20                         # camber 平滑, max camber [0.005,0.080]c
+  phase2:
+    epochs: [1501, 3500]
+    lr: 3.0e-5
+    warmup_epochs: 100                # physics 關閉
+    batch_size: 512
+    # 幾何權重（降低）
+    w_g: 0.25
+    w_t: 0.30
+    w_l: 0.50
+    w_c: 0.20
+    # 氣動
+    w_q: 0.28                         # L_aero 總權重
+    w_L: 1.5                          # 升力追蹤
+    w_D: 1.5                          # 阻力 hinge, R*=20
+    w_n: 0.3                          # LSB 抑制
+    w_k: 0.5                          # 厚度上限 0.085
+    R_star: 20.0
+    tc_max: 0.085
+    # physics ramp ψ_p(e)
+    phys_ramp_start_epoch: 1601       # e_2
+    phys_ramp_epochs: 300             # N_r
+    gate_delta: 0.035                 # δ_g 升力誤差閘
+
+# ---------- 幾何約束常數（訓練 loss 用）----------
+geo:
+  te_wedge_deg: [8.0, 20.0]
+  le_radius_min: 0.002                # ×c
+  camber_max_range: [0.005, 0.080]    # ×c
+
+# ---------- 取樣器 DPM-Solver++ 2M ----------
+sampler:
+  steps: 20                           # S=20
+  r_clip: [0.1, 10.0]
+
+# ---------- 六層穩定化 ----------
+stabilization:
+  # Stab-1 自適應有限差分步長
+  s1_sf: 0.15
+  s1_eps_bounds: [1.0e-5, 1.0e-2]     # [eps_o, eps_h]
+  # Stab-3 梯度穩定化
+  s3_lowpass_sigma: 1.0
+  s3_trust_clip: 5.0
+  # Stab-4 幾何投影
+  s4_te_gap_min: 1.0e-4               # δ_m
+  s4_savgol_window: 5                 # w_s
+  s4_savgol_polyorder: 2              # p_s
+  # Stab-5 ramp
+  s5_kr: 10.0
+  s5_cr: 0.70
+  # Stab-6 動態對齊
+  s6_ka: 4.0
+  s6_s_min: 0.05                      # s_o
+  s6_s_max: 2.0                       # s_h
+  # 引導主尺度
+  lambda0: 2.0
+  eps_div: 1.0e-8
+
+# ---------- SDEdit 熱啟動 ----------
+warmstart:
+  fixed_t0_frac: 0.3                  # 固定 t0 = 0.3T 預設
+  adaptive:
+    cd_lo: 0.015                      # C_Do
+    cd_hi: 0.040                      # C_Dh
+    t_lo_frac: 0.35                   # t_o = 0.35T
+    t_hi_frac: 0.80                   # t_h = 0.80T
+    t_clip_frac: [0.2, 0.9]           # [0.2T, 0.9T]
+
+# ---------- NeuralFoil ----------
+neuralfoil:
+  version_pin: "0.3.2"
+  model_size: "medium"                # 依論文一致性；建資料集與推論須相同

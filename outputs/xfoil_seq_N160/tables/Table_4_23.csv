@@ -1,0 +1,13 @@
+﻿name,xfoil_ok,best_LD,best_alpha,pass_5.0,x_sep_5.0,x_reattach_5.0,surface_5.0,open_TE_5.0,pass_7.0,x_sep_7.0,x_reattach_7.0,surface_7.0,open_TE_7.0,pass_9.0,x_sep_9.0,x_reattach_9.0,surface_9.0,open_TE_9.0,pass_11.0,x_sep_11.0,x_reattach_11.0,surface_11.0,open_TE_11.0
+coldstart_stab6on_r00_orig013,4/4,33.73196835737553,5.0,A,0.18971,0.58557,upper,False,A,0.04341,0.26229,upper,False,A,0.00869,0.18971,upper,False,A,0.01248,,upper,True
+coldstart_stab6on_r01_orig023,4/4,37.107051826678,5.0,A,0.32098,0.7494,upper,False,A,0.01264,0.16048,upper,False,A,0.00623,0.18962,upper,False,A,0.00901,,upper,True
+coldstart_stab6on_r02_orig006,3/4,32.06311503223617,7.0,A,0.20828,0.60144,upper,False,A,0.02648,0.24957,upper,False,A,0.00658,0.1393,upper,False,,,,,
+coldstart_stab6on_r03_orig019,4/4,31.399404508719694,5.0,A,0.24402,0.70677,upper,False,A,0.02267,0.24402,upper,False,A,0.00902,0.17458,upper,False,A,0.00902,,upper,True
+coldstart_stab6on_r04_orig011,0/4,,,,,,,,,,,,,,,,,,,,,,
+coldstart_stab6on_r05_orig008,1/4,37.38609112709832,5.0,A,0.13663,0.50976,upper,False,,,,,,,,,,,,,,,
+coldstart_stab6on_r06_orig027,4/4,33.17579505300353,5.0,A,0.25124,0.71818,upper,False,A,0.02732,0.23709,upper,False,A,0.00751,0.15336,upper,False,A,0.00751,,upper,True
+coldstart_stab6on_r07_orig012,0/4,,,,,,,,,,,,,,,,,,,,,,
+coldstart_stab6on_r08_orig037,2/4,17.35235465562203,9.0,,,,,,,,,,,B,0.01099,0.19089,upper,False,B,0.01665,,upper,True
+coldstart_stab6on_r09_orig043,4/4,30.944482058226136,7.0,A,0.24003,0.66991,upper,False,A,0.12635,0.43156,upper,False,A,0.01158,0.15396,upper,False,A,0.00817,0.16812,upper,False
+coldstart_stab6on_r10_orig046,4/4,31.314699792960663,7.0,A,0.23001,0.67363,upper,False,A,0.10348,0.40666,upper,False,A,0.00844,0.15837,upper,False,A,0.00844,0.18675,upper,False
+coldstart_stab6on_r11_orig048,0/4,,,,,,,,,,,,,,,,,,,,,,

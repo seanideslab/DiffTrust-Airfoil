@@ -1,0 +1,13 @@
+﻿name,xfoil_ok,best_LD,best_alpha,pass_5.0,x_sep_5.0,x_reattach_5.0,surface_5.0,open_TE_5.0,pass_7.0,x_sep_7.0,x_reattach_7.0,surface_7.0,open_TE_7.0,pass_9.0,x_sep_9.0,x_reattach_9.0,surface_9.0,open_TE_9.0,pass_11.0,x_sep_11.0,x_reattach_11.0,surface_11.0,open_TE_11.0
+coldstart_stab6on_r00_orig013,4/4,35.68690095846646,5.0,A,0.16708,0.55476,upper,False,A,0.02504,0.22342,upper,False,A,0.00755,0.17507,upper,False,A,0.00937,,upper,True
+coldstart_stab6on_r01_orig011,3/4,35.43702375616316,5.0,A,0.13481,0.47192,upper,False,A,0.00643,0.1502,upper,False,,,,,,A,0.00461,,upper,True
+coldstart_stab6on_r02_orig019,3/4,34.33159722222222,5.0,A,0.23134,0.6836,upper,False,A,0.02,0.21556,upper,False,A,0.00506,0.16868,upper,False,,,,,
+coldstart_stab6on_r03_orig037,4/4,36.53846153846154,5.0,A,0.19196,0.61463,upper,False,A,0.04951,0.28875,upper,False,A,0.01083,0.17619,upper,False,A,0.01362,,upper,True
+coldstart_stab6on_r04_orig027,3/4,35.24258760107817,5.0,A,0.23139,0.70691,upper,False,A,0.01957,0.21535,upper,False,A,0.00722,0.1681,upper,False,,,,,
+coldstart_stab6on_r05_orig012,4/4,35.29223744292238,5.0,A,0.27833,0.72183,upper,False,A,0.02203,0.2128,upper,False,A,0.00949,0.20468,upper,False,A,0.01183,,upper,True
+coldstart_stab6on_r06_orig035,4/4,33.182199832073884,5.0,A,0.24389,0.68681,upper,False,A,0.0149,0.21986,upper,False,A,0.00555,0.14173,upper,False,B,0.00555,,upper,True
+coldstart_stab6on_r07_orig006,4/4,32.801503245644,7.0,A,0.20418,0.61625,upper,False,A,0.02368,0.25923,upper,False,A,0.00461,0.14252,upper,False,A,0.00624,,upper,True
+coldstart_stab6on_r08_orig043,3/4,32.650972364380756,7.0,A,0.2317,0.6593,upper,False,A,0.112,0.39813,upper,False,A,0.00867,0.15076,upper,False,,,,,
+coldstart_stab6on_r09_orig046,4/4,32.917808219178085,7.0,B,0.22586,0.65874,upper,False,B,0.08488,0.35844,upper,False,B,0.00885,0.15344,upper,False,B,0.00885,0.25905,upper,False
+coldstart_stab6on_r10_orig020,4/4,32.75170068027211,7.0,A,0.22654,0.65113,upper,False,A,0.09169,0.36988,upper,False,A,0.00899,0.15319,upper,False,A,0.00899,0.23493,upper,False
+coldstart_stab6on_r11_orig014,4/4,32.68203072812291,7.0,A,0.23708,0.65944,upper,False,A,0.10854,0.40478,upper,False,A,0.00918,0.14738,upper,False,A,0.00616,0.16344,upper,False

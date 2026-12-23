@@ -1,0 +1,13 @@
+﻿name,xfoil_ok,best_LD,best_alpha,pass_5.0,x_sep_5.0,x_reattach_5.0,surface_5.0,open_TE_5.0,pass_7.0,x_sep_7.0,x_reattach_7.0,surface_7.0,open_TE_7.0,pass_9.0,x_sep_9.0,x_reattach_9.0,surface_9.0,open_TE_9.0,pass_11.0,x_sep_11.0,x_reattach_11.0,surface_11.0,open_TE_11.0
+coldstart_stab6off_r00_orig018,3/4,37.696078431372555,5.0,A,0.22238,0.5878,upper,False,,,,,,B,-7e-05,0.03034,upper,False,B,-7e-05,0.03034,upper,False
+coldstart_stab6off_r01_orig047,2/4,38.15036593479707,7.0,A,0.22456,0.59165,upper,False,A,0.00322,0.00322,lower,False,,,,,,,,,,
+coldstart_stab6off_r02_orig037,4/4,37.62551906379766,5.0,A,0.20412,0.54815,upper,False,A,0.00459,0.01103,lower,False,A,0.00459,0.01103,lower,False,A,0.00459,0.01103,lower,False
+coldstart_stab6off_r03_orig044,2/4,37.55538865940668,5.0,A,0.20988,0.57829,upper,False,A,-7e-05,0.00163,upper,False,,,,,,,,,,
+coldstart_stab6off_r04_orig012,4/4,41.11830889873849,7.0,A,0.30457,0.76149,upper,False,A,0.1272,0.40118,upper,False,A,0.00627,0.14036,upper,False,A,8e-05,0.1272,upper,False
+coldstart_stab6off_r05_orig010,2/4,38.05886243386244,7.0,A,0.22487,0.57916,upper,False,A,0.0,0.00186,upper,False,,,,,,,,,,
+coldstart_stab6off_r06_orig027,4/4,38.121212121212125,7.0,A,0.20409,0.54817,upper,False,A,-2e-05,0.00241,upper,False,A,-2e-05,0.02365,upper,False,A,0.0045,0.01073,lower,False
+coldstart_stab6off_r07_orig013,4/4,41.81336161187699,7.0,A,0.32426,0.74637,upper,False,A,0.15744,0.42229,upper,False,A,0.00475,0.10429,upper,False,A,0.00255,0.14382,upper,False
+coldstart_stab6off_r08_orig019,3/4,249.75077881619936,5.0,A,0.19843,0.57092,upper,False,A,0.13081,0.51559,upper,False,,,,,,A,0.00333,0.00798,lower,False
+coldstart_stab6off_r09_orig043,2/4,37.9252150893448,7.0,A,0.21039,0.56505,upper,False,A,-5e-05,0.00169,upper,False,,,,,,,,,,
+coldstart_stab6off_r10_orig000,2/4,37.167159763313606,5.0,A,0.22183,0.58791,upper,False,,,,,,,,,,,B,-0.0001,0.02943,upper,False
+coldstart_stab6off_r11_orig035,4/4,37.802487749717294,5.0,A,0.2489,0.67769,upper,False,A,0.16736,0.48344,upper,False,A,0.00354,0.10208,upper,False,A,0.00064,0.11487,upper,False

@@ -1,0 +1,6 @@
+__pycache__/
+*.pyc
+checkpoints/phase2_ema.pt
+outputs/xfoil_ch4/
+data/uiuc_raw/
+.ipynb_checkpoints/

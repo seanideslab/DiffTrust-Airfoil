@@ -1,0 +1,10 @@
+numpy>=2.0
+scipy>=1.17
+pandas>=2.2
+matplotlib>=3.9
+PyYAML>=6.0
+torch>=2.6
+NeuralFoil==0.3.2
+AeroSandbox==4.2.10
+cma>=4.0
+tqdm

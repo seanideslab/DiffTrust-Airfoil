@@ -1,0 +1,136 @@
+<!doctype html><meta charset=utf-8><title>翼型資料集與實驗驗算</title>
+<style>body{margin:4% auto;max-width:980px;color:#173348;font:16px/1.65 'Microsoft JhengHei',sans-serif}h2{border-top:2px solid #197d80;padding-top:14px}table{font:14px/1.55 Arial;border-collapse:collapse;width:100%}td,th{padding:6px;text-align:right;border:1px solid #bfd2da}th{background:#e2eff2}td:first-child,th:first-child{text-align:left}img{display:block;max-width:100%;margin:auto}small{overflow-wrap:anywhere}@media print{h2{break-after:avoid}table,img{break-inside:avoid}table{font-size:10px}body{font-size:13px}}</style>
+<h1>翼型資料集與實驗驗算</h1>FULL 專案　｜　2026-12-22　｜　Phase 2 EMA · epoch 3500
+<h2>一、資料集定稿建議</h2>
+<p>本次訓練資料採 <b>9,831 筆</b>。data/processed/dataset.npz 的 X 維度為 9,831 × 2 × 100，條件 v 為 9,831 × 3，來源識別碼有 9,831 個。此數量包含擴增樣本。現有檔案無法追溯舊稿 24,081 的來源。</p>
+<table><tr><th>階段<th>數量<th>驗算依據
+<tr><td>S1 幾何篩選<td>待查<td>缺 s1_valid.npz 與原始階段日誌
+<tr><td>S2 物理預篩<td>待查<td>缺 s2_viable.npz 與原始階段日誌
+<tr><td>S3 CST 擬合<td>531<td>s3_cst.npz
+<tr><td>S4 擴增<td>13,806<td>531 ×（1 原型 ＋ 25 變體）
+<tr><td>S5 氣動標註<td>13,806<td>其中 13,735 筆通過收斂判定
+<tr><td>S6 品質過濾<td>9,831<td>收斂、C_L ≥ 0、L/D ≥ 5，保留 71.21%</table>
+<p>FULL 的 uiuc_raw 僅有兩個熱啟動參考檔。從保留的 S3 以 seed 42 重跑 S4～S6，原檔全部 10 欄逐值相等。mu_d = 0.01240925647442254，sigma_d = 0.03573974247452954，與設定及 checkpoint 的 cfg 一致。L/D 平均 18.1217，中位數 13.7613。</p>
+<small>dataset.npz SHA-256　f6f44902d94e13f5f968bea7c235f6e99ed2010acb363ada5de81c239a444312</small>
+<img src="report_ld_hist.png" width=480><img src="report_airfoils12.png">
+<h2>二、訓練與環境</h2>
+<p>train1.csv 的 epoch 1–1500 合計 7,468.0 秒，train2.csv 的 epoch 1501–3500 合計 23,033.6 秒。逐列加總 sec 為 30,501.6 秒（8 小時 28 分 21.6 秒）。每輪計時取至 0.1 秒，未含初始化、另存 checkpoint 等額外耗時。無完整起訖時戳可計算端到端時間。</p>
+<p>驗算時本機為 Windows 10 專業版 10.0.19045、Intel Core i7-13700、約 32 GB RAM、GeForce RTX 4080（16,376 MiB）、驅動 556.12。FULL 虛擬環境為 Python 3.11.9、PyTorch 2.6.0+cu124、CUDA 12.4（PyTorch 編譯版本）、cuDNN 9.1.0、NeuralFoil 0.3.2、AeroSandbox 4.2.10、NumPy 2.4.6、SciPy 1.17.1、pandas 3.1.2、Matplotlib 3.11.2。未取得原訓練當日完整環境快照。</p>
+<h2>三、熱啟動條件</h2>
+<p>scripts/run_experiments.py 的熱啟動流程讀入 UIUC 參考座標，每面重採樣 100 點，於 Re = 50,000、α = 5° 以 NeuralFoil medium 評估。各翼型以自己的預測升力係數為條件，固定與自適應兩種模式共用同一目標。這讓兩種模式在相同參考升力需求下比較，生成結果仍可能偏離目標。</p>
+<p>SD7037 為 0.7601159739683534，S1223 為 0.6343945929651146，重算均收斂並與 exp_warmstart_*_stab6off.json 的 CL_star_used 一致。兩者均未觸發 0.6 備援值。279 節點 XFoil 在 5° 的參考值另為 0.704、0.626。</p>
+<h2>附錄　279 節點連續掃角</h2>
+<p>採用既有 xfoil_seq_N279 結果。XFoil 6.99 Windows，Re = 50,000，Mach = 0，Ncrit = 9，ITER = 200。A 從 0° 至 11° 每 0.5° 連掃，B 從目標前 2° 每 0.25° 補掃。統計 5°、7°、9°、11° 四點。72 個候選共 215/288（74.65%），兩個參考翼型共 8/8。合計 223/296（75.34%），其中 A 取得 164 點、B 補回 59 點。逐筆核對收斂點的原始 polar 與座標 SHA-256。MAE 為 NeuralFoil 與 XFoil 配對點的平均絕對誤差。</p><table border="1" class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th>group</th>
+      <th>converged</th>
+      <th>total</th>
+      <th>rate</th>
+      <th>via_A</th>
+      <th>via_B</th>
+      <th>MAE_CL</th>
+      <th>MAE_CD</th>
+      <th>MAE_CM</th>
+      <th>MAE_LD</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>coldstart_stab6off</td>
+      <td>34</td>
+      <td>48</td>
+      <td>70.83%</td>
+      <td>27</td>
+      <td>7</td>
+      <td>0.04241</td>
+      <td>0.00506</td>
+      <td>0.00761</td>
+      <td>1.61127</td>
+    </tr>
+    <tr>
+      <td>coldstart_stab6on</td>
+      <td>24</td>
+      <td>48</td>
+      <td>50.00%</td>
+      <td>13</td>
+      <td>11</td>
+      <td>0.04667</td>
+      <td>0.00443</td>
+      <td>0.00872</td>
+      <td>1.49317</td>
+    </tr>
+    <tr>
+      <td>warm_S1223_adaptive_stab6off</td>
+      <td>35</td>
+      <td>48</td>
+      <td>72.92%</td>
+      <td>27</td>
+      <td>8</td>
+      <td>0.02660</td>
+      <td>0.00333</td>
+      <td>0.00477</td>
+      <td>1.56944</td>
+    </tr>
+    <tr>
+      <td>warm_S1223_fixed_stab6off</td>
+      <td>47</td>
+      <td>48</td>
+      <td>97.92%</td>
+      <td>29</td>
+      <td>18</td>
+      <td>0.01299</td>
+      <td>0.00157</td>
+      <td>0.00186</td>
+      <td>1.17774</td>
+    </tr>
+    <tr>
+      <td>warm_SD7037_adaptive_stab6off</td>
+      <td>32</td>
+      <td>48</td>
+      <td>66.67%</td>
+      <td>26</td>
+      <td>6</td>
+      <td>0.03182</td>
+      <td>0.00351</td>
+      <td>0.00551</td>
+      <td>1.21149</td>
+    </tr>
+    <tr>
+      <td>warm_SD7037_fixed_stab6off</td>
+      <td>43</td>
+      <td>48</td>
+      <td>89.58%</td>
+      <td>34</td>
+      <td>9</td>
+      <td>0.06256</td>
+      <td>0.00616</td>
+      <td>0.01104</td>
+      <td>2.71914</td>
+    </tr>
+    <tr>
+      <td>SD7037_reference</td>
+      <td>4</td>
+      <td>4</td>
+      <td>100.00%</td>
+      <td>4</td>
+      <td>0</td>
+      <td>0.04894</td>
+      <td>0.00841</td>
+      <td>0.00824</td>
+      <td>2.67681</td>
+    </tr>
+    <tr>
+      <td>S1223_reference</td>
+      <td>4</td>
+      <td>4</td>
+      <td>100.00%</td>
+      <td>4</td>
+      <td>0</td>
+      <td>0.01083</td>
+      <td>0.00142</td>
+      <td>0.00255</td>
+      <td>0.99575</td>
+    </tr>
+  </tbody>
+</table><p>完整逐角資料、失敗原因與原章節表格均收於 tables/。</p>
