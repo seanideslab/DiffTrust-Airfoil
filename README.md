@@ -2,7 +2,7 @@
 
 Code, trained model, data and results for the paper
 
-> S.-E. Tsai, C.-L. Yang, W.-C. Sun, *Detecting separation and surrogate over-prediction in low-Reynolds-number airfoil optimization with a conditional diffusion model* (submitted to Engineering Applications of Artificial Intelligence).
+> S.-E. Tsai, W.-C. Sun, *Screening surrogate-optimized low-Reynolds-number airfoils: diffusion reconstruction error versus lightweight geometric baselines* (submitted to Engineering Applications of Artificial Intelligence).
 
 A conditional denoising diffusion model of low-Reynolds-number airfoils is trained on UIUC airfoils reconstructed with the class-shape transformation (CST) and labelled with NeuralFoil. Its one-step denoising error is used as a trust indicator for a fixed surrogate (NeuralFoil) during differential-evolution (DE) and CMA-ES optimization, as a penalty in the objective, and as a source of initial populations. Every design is re-analysed with XFoil 6.99 (160 and 279 panels).
 
