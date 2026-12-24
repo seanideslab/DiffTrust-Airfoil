@@ -1,0 +1,3 @@
+﻿group,n,total,converged,rate,via_A,via_B,NaN_timeout,timeout,iteration_limit,pairs,ok_0,ok_1,ok_2,ok_3,ok_4,independent_converged,MAE_CL,MAE_CD,MAE_CM,MAE_LD
+baseline_de_b40000_p50_prior20t50_ts100_k1,6,24,21,0.875,20,1,0,1,2,21,0,0,0,3,3,0,0.020060196613718453,0.0020541631949840995,0.003654646524018517,0.7403693918525398
+baseline_de_b40000_p50_prior20t50_pen-cst_init-data-best,6,24,21,0.875,19,2,0,1,2,21,0,0,0,3,3,0,0.022579133781871374,0.0018824459179065396,0.0019391088468157282,0.40931468016986755
