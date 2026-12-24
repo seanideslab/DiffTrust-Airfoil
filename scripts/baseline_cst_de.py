@@ -245,6 +245,10 @@ def main():
                     help="τ 取資料庫翼型去噪誤差的第幾百分位數（預設 95）")
     ap.add_argument("--penalty", choices=["diffusion", "conf", "cst"], default="diffusion",
                     help="懲罰項種類：diffusion = 去噪誤差；conf = 1 − NeuralFoil 信心值；cst = CST 係數 Mahalanobis 距離")
+    ap.add_argument("--prior-ts", type=int, nargs="+", default=[100, 300],
+                    help="去噪誤差懲罰使用的雜訊步（預設 100 300）；單步評分例：--prior-ts 100")
+    ap.add_argument("--prior-k", type=int, default=4,
+                    help="去噪誤差懲罰每個雜訊步的固定雜訊抽樣數（預設 4）；單步評分例：--prior-k 1")
     ap.add_argument("--ckpt", default="checkpoints/phase2_ema.pt")
     ap.add_argument("--conf-min", type=float, default=0.3,
                     help="NeuralFoil analysis_confidence 下限；0.3 = 與擴散模型相同的收斂判定")
@@ -261,7 +265,7 @@ def main():
         idx = np.random.default_rng(0).choice(len(z["X"]), size=min(200, len(z["X"])), replace=False)
         if a.penalty == "diffusion":
             from src.prior_score import PriorScore
-            scorer = PriorScore(a.config, a.ckpt, a.re, a.cl, 5.0)
+            scorer = PriorScore(a.config, a.ckpt, a.re, a.cl, 5.0, ts=tuple(a.prior_ts), K=a.prior_k)
             ref = [scorer(stab4_project(z["X"][i], cfg["stabilization"])) for i in idx]
         elif a.penalty == "conf":
             scorer, xs_ = None, cosine_x(100)
@@ -286,6 +290,8 @@ def main():
         + ("_clmatch" if a.objective == "clmatch" else "") \
         + (f"_prior{a.prior_lambda:g}" + ("" if a.prior_tau_pct == 95 else f"t{a.prior_tau_pct:g}")
            + ("" if a.penalty == "diffusion" else f"_pen-{a.penalty}")
+           + ("" if a.penalty != "diffusion" or (a.prior_ts == [100, 300] and a.prior_k == 4)
+              else "_ts" + "-".join(map(str, a.prior_ts)) + f"_k{a.prior_k}")
            if a.prior_lambda > 0 else "") + (f"_init-{a.init_label}" if a.init else "")
     root = os.path.join("outputs", "baseline_de", tag)
     cand = os.path.join("outputs", "candidates", f"baseline_de_{tag}")
